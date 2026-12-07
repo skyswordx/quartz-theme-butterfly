@@ -154,10 +154,11 @@ body[data-slug="index"] #quartz-body > footer {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 0 6px;
+  padding: 6px 0;
   color: rgba(255, 255, 255, 0.9);
   font-size: 0.92em;
   font-weight: 400;
+  line-height: 1.4;
   text-decoration: none;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
   cursor: pointer;
@@ -267,28 +268,43 @@ body[data-slug="index"] #quartz-body > footer {
 #page-header #nav .bf-nav-tools {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   margin-left: 18px;
 }
 
 #page-header #nav .bf-nav-tools .search {
   width: auto;
   min-width: 0;
+  max-width: none;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
 }
 
 #page-header #nav .bf-nav-tools .search-button {
   background: transparent;
   border: 0;
-  padding: 4px 0 6px;
+  height: auto;
+  padding: 6px 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  line-height: 1.4;
+  font-size: 0.92em;
+}
+
+#page-header #nav .bf-nav-tools .search-button svg {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  margin: 0;
 }
 
 #page-header #nav .bf-nav-tools .search-button p {
   margin: 0;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 14.5px;
+  font-size: 1em;
+  line-height: 1.4;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
 }
 
@@ -298,9 +314,18 @@ body[data-slug="index"] #quartz-body > footer {
 
 #page-header #nav .bf-nav-tools .darkmode {
   margin: 0;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #page-header #nav .bf-nav-tools .darkmode svg {
+  width: 16px;
+  height: 16px;
+  top: calc(50% - 8px);
+  left: calc(50% - 8px);
   fill: rgba(255, 255, 255, 0.92);
   color: rgba(255, 255, 255, 0.92);
 }
