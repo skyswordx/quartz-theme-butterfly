@@ -45,6 +45,27 @@ body[data-slug="index"] #quartz-body > footer {
   box-sizing: border-box;
 }
 
+/* Configurable card shadow presets */
+.bf-home[data-card-shadow="none"] {
+  --bf-card-shadow: none;
+  --bf-card-hover-shadow: none;
+}
+
+.bf-home[data-card-shadow="subtle"] {
+  --bf-card-shadow: 0 2px 10px rgba(7, 17, 27, 0.035);
+  --bf-card-hover-shadow: 0 4px 16px rgba(7, 17, 27, 0.065);
+}
+
+.bf-home[data-card-shadow="medium"] {
+  --bf-card-shadow: 0 4px 14px rgba(7, 17, 27, 0.065);
+  --bf-card-hover-shadow: 0 6px 20px rgba(7, 17, 27, 0.11);
+}
+
+.bf-home[data-card-shadow="butterfly"] {
+  --bf-card-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.05);
+  --bf-card-hover-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.09);
+}
+
 .bf-icon {
   width: 1em;
   height: 1em;

@@ -95,12 +95,15 @@ export interface ButterflyFriendGroup {
     class_desc?: string;
     link_list: ButterflyFriendLink[];
 }
+export type ButterflyCardShadowPreset = "none" | "subtle" | "medium" | "butterfly";
 export interface ButterflyThemeConfig {
     nav: ButterflyNavConfig;
     hero: ButterflyHeroConfig;
     profile: ButterflyProfileConfig;
     aside?: ButterflyAsideConfig;
     feed?: ButterflyFeedConfig;
+    /** Card shadow intensity preset (default: "subtle") */
+    cardShadow?: ButterflyCardShadowPreset;
     /** Friend links page slug (default: "link") */
     linksSlug?: string;
     /** Friend link groups aligned with official Butterfly _data/link.yml */

@@ -36,8 +36,8 @@ html:root {
   --bf-dropdown-bg-dark: #1d1a24;
   --bf-card-bg-light: #ffffff;
   --bf-card-bg-dark: #1d1a24;
-  --bf-card-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.05);
-  --bf-card-hover-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.09);
+  --bf-card-shadow: 0 2px 10px rgba(7, 17, 27, 0.035);
+  --bf-card-hover-shadow: 0 4px 16px rgba(7, 17, 27, 0.065);
   --bf-btn-bg: #49b1f5;
   --bf-btn-hover-bg: #ff7242;
   --bf-btn-color: #ffffff;

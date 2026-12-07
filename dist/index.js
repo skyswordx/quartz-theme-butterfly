@@ -268,7 +268,8 @@ function ButterflyHomeView({
   const tagsTitle = config.aside?.tagsTitle ?? "\u6807\u7B7E";
   const seriesItems = config.aside?.series ?? [];
   const seriesTitle = config.aside?.seriesTitle ?? "\u7CFB\u5217\u6587\u7AE0";
-  return /* @__PURE__ */ jsxs4("main", { class: "bf-home", children: [
+  const cardShadow = config.cardShadow ?? "subtle";
+  return /* @__PURE__ */ jsxs4("main", { class: "bf-home", "data-card-shadow": cardShadow, children: [
     /* @__PURE__ */ jsx4(
       ButterflyHeroCurtain,
       {
@@ -442,8 +443,8 @@ html:root {
   --bf-dropdown-bg-dark: #1d1a24;
   --bf-card-bg-light: #ffffff;
   --bf-card-bg-dark: #1d1a24;
-  --bf-card-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.05);
-  --bf-card-hover-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.09);
+  --bf-card-shadow: 0 2px 10px rgba(7, 17, 27, 0.035);
+  --bf-card-hover-shadow: 0 4px 16px rgba(7, 17, 27, 0.065);
   --bf-btn-bg: #49b1f5;
   --bf-btn-hover-bg: #ff7242;
   --bf-btn-color: #ffffff;
@@ -494,6 +495,27 @@ body[data-slug="index"] #quartz-body > footer {
 .bf-home *::before,
 .bf-home *::after {
   box-sizing: border-box;
+}
+
+/* Configurable card shadow presets */
+.bf-home[data-card-shadow="none"] {
+  --bf-card-shadow: none;
+  --bf-card-hover-shadow: none;
+}
+
+.bf-home[data-card-shadow="subtle"] {
+  --bf-card-shadow: 0 2px 10px rgba(7, 17, 27, 0.035);
+  --bf-card-hover-shadow: 0 4px 16px rgba(7, 17, 27, 0.065);
+}
+
+.bf-home[data-card-shadow="medium"] {
+  --bf-card-shadow: 0 4px 14px rgba(7, 17, 27, 0.065);
+  --bf-card-hover-shadow: 0 6px 20px rgba(7, 17, 27, 0.11);
+}
+
+.bf-home[data-card-shadow="butterfly"] {
+  --bf-card-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.05);
+  --bf-card-hover-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.09);
 }
 
 .bf-icon {

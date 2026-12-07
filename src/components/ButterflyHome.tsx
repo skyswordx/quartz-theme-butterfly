@@ -60,8 +60,10 @@ export function ButterflyHomeView({
   const seriesItems = config.aside?.series ?? []
   const seriesTitle = config.aside?.seriesTitle ?? "系列文章"
 
+  const cardShadow = config.cardShadow ?? "subtle"
+
   return (
-    <main class="bf-home">
+    <main class="bf-home" data-card-shadow={cardShadow}>
       <ButterflyHeroCurtain
         siteTitle={siteTitle}
         nav={config.nav}

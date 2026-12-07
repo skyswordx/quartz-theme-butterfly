@@ -1,6 +1,7 @@
 export {
   isMenuGroup,
   type ButterflyAsideConfig,
+  type ButterflyCardShadowPreset,
   type ButterflyFeedConfig,
   type ButterflyFriendGroup,
   type ButterflyFriendLink,
