@@ -25,13 +25,13 @@ document.addEventListener("nav", () => {
     const fitsInHero = header.getBoundingClientRect().bottom >= navHeight;
 
     if (currentY <= 56) {
-      header.classList.remove("nav-fixed", "nav-visible", "nav-on-hero");
+      header.classList.remove("nav-fixed", "nav-visible");
       return;
     }
 
     if (stickyMode === "hero") {
       if (fitsInHero) {
-        header.classList.add("nav-fixed", "nav-on-hero");
+        header.classList.add("nav-fixed");
         if (isUp) {
           header.classList.add("nav-visible");
         } else {
@@ -45,7 +45,6 @@ document.addEventListener("nav", () => {
 
     // stickyMode === "always"
     header.classList.add("nav-fixed");
-    header.classList.toggle("nav-on-hero", fitsInHero);
     if (isUp) {
       header.classList.add("nav-visible");
     } else {

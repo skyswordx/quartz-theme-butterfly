@@ -863,31 +863,6 @@ body[data-slug="index"] #quartz-body > footer {
   transform: translate3d(0, 100%, 0);
 }
 
-/* When sticky navbar is popped out strictly over the dark hero canvas */
-#page-header.nav-fixed.nav-on-hero #nav {
-  background: rgba(12, 11, 18, 0.48);
-  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-#page-header.nav-fixed.nav-on-hero #nav .nav-site-title,
-#page-header.nav-fixed.nav-on-hero #nav .site-page,
-#page-header.nav-fixed.nav-on-hero #nav #toggle-menu,
-#page-header.nav-fixed.nav-on-hero #nav .bf-nav-tools .search-button p {
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-#page-header.nav-fixed.nav-on-hero #nav .bf-nav-tools .search-button svg .search-path {
-  stroke: rgba(255, 255, 255, 0.94);
-}
-
-#page-header.nav-fixed.nav-on-hero #nav .bf-nav-tools .darkmode svg {
-  fill: rgba(255, 255, 255, 0.94);
-  color: rgba(255, 255, 255, 0.94);
-}
-
 /* ===== Official Butterfly #site-info & #scroll-down ===== */
 #page-header.full_page #site-info {
   position: absolute;
@@ -1650,13 +1625,13 @@ document.addEventListener("nav", () => {
     const fitsInHero = header.getBoundingClientRect().bottom >= navHeight;
 
     if (currentY <= 56) {
-      header.classList.remove("nav-fixed", "nav-visible", "nav-on-hero");
+      header.classList.remove("nav-fixed", "nav-visible");
       return;
     }
 
     if (stickyMode === "hero") {
       if (fitsInHero) {
-        header.classList.add("nav-fixed", "nav-on-hero");
+        header.classList.add("nav-fixed");
         if (isUp) {
           header.classList.add("nav-visible");
         } else {
@@ -1670,7 +1645,6 @@ document.addEventListener("nav", () => {
 
     // stickyMode === "always"
     header.classList.add("nav-fixed");
-    header.classList.toggle("nav-on-hero", fitsInHero);
     if (isUp) {
       header.classList.add("nav-visible");
     } else {
