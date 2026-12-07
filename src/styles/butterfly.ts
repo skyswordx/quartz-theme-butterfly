@@ -54,6 +54,10 @@ body[data-slug="index"] #quartz-body > footer {
 
 /* ===== Official Butterfly #page-header.full_page curtain ===== */
 #page-header.full_page {
+  display: block;
+  margin: 0;
+  padding: 0;
+  gap: 0;
   position: relative;
   width: 100%;
   height: 100vh;
