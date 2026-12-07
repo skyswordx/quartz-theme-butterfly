@@ -210,8 +210,8 @@ function ButterflyHeroCurtain({
 }) {
   const scrollTargetId = hero.scrollTargetId ?? "latest";
   const hasMask = hero.mask ?? true;
-  const stickyOnScroll = nav.stickyOnScroll ?? false;
-  const fixedClass = stickyOnScroll && nav.fixed ? " fixed" : "";
+  const stickyMode = nav.stickyMode ?? "hero";
+  const fixedClass = stickyMode === "always" && nav.fixed ? " fixed" : "";
   const maskClass = hasMask ? " has-mask" : "";
   const initialSubtitle = hero.subtitles[0] ?? "";
   return /* @__PURE__ */ jsxs3(
@@ -220,7 +220,7 @@ function ButterflyHeroCurtain({
       id: "page-header",
       class: `full_page${maskClass}${fixedClass}`,
       "data-scroll-target": scrollTargetId,
-      "data-sticky-nav": stickyOnScroll ? "true" : "false",
+      "data-sticky-mode": stickyMode,
       style: `background-image: url('${hero.wallpaper}')`,
       "aria-label": hero.wallpaperAlt ?? hero.title,
       children: [
@@ -861,6 +861,31 @@ body[data-slug="index"] #quartz-body > footer {
 
 #page-header.nav-visible:not(.fixed) #nav {
   transform: translate3d(0, 100%, 0);
+}
+
+/* When sticky navbar is popped out strictly over the dark hero canvas */
+#page-header.nav-fixed.nav-on-hero #nav {
+  background: rgba(12, 11, 18, 0.48);
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#page-header.nav-fixed.nav-on-hero #nav .nav-site-title,
+#page-header.nav-fixed.nav-on-hero #nav .site-page,
+#page-header.nav-fixed.nav-on-hero #nav #toggle-menu,
+#page-header.nav-fixed.nav-on-hero #nav .bf-nav-tools .search-button p {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+#page-header.nav-fixed.nav-on-hero #nav .bf-nav-tools .search-button svg .search-path {
+  stroke: rgba(255, 255, 255, 0.94);
+}
+
+#page-header.nav-fixed.nav-on-hero #nav .bf-nav-tools .darkmode svg {
+  fill: rgba(255, 255, 255, 0.94);
+  color: rgba(255, 255, 255, 0.94);
 }
 
 /* ===== Official Butterfly #site-info & #scroll-down ===== */
@@ -1610,28 +1635,49 @@ document.addEventListener("nav", () => {
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // 1. Optional Butterfly scroll nav-fixed / nav-visible behavior (only when data-sticky-nav="true")
-  const stickyEnabled = header.getAttribute("data-sticky-nav") === "true";
+  // 1. Scroll nav-fixed / nav-visible behavior
+  // "hero" mode: only reveal on scroll-up when the entire navbar still fits inside #page-header canvas
+  const stickyMode = header.getAttribute("data-sticky-mode") || "hero";
+  const navEl = document.getElementById("nav");
   let lastY = window.scrollY;
   const onScroll = () => {
-    if (!stickyEnabled) return;
+    if (stickyMode === "none") return;
     const currentY = window.scrollY;
     const isUp = currentY < lastY;
     lastY = currentY;
 
-    if (currentY > 56) {
-      header.classList.add("nav-fixed");
-      if (isUp) {
-        header.classList.add("nav-visible");
+    const navHeight = navEl ? navEl.offsetHeight || 60 : 60;
+    const fitsInHero = header.getBoundingClientRect().bottom >= navHeight;
+
+    if (currentY <= 56) {
+      header.classList.remove("nav-fixed", "nav-visible", "nav-on-hero");
+      return;
+    }
+
+    if (stickyMode === "hero") {
+      if (fitsInHero) {
+        header.classList.add("nav-fixed", "nav-on-hero");
+        if (isUp) {
+          header.classList.add("nav-visible");
+        } else {
+          header.classList.remove("nav-visible");
+        }
       } else {
         header.classList.remove("nav-visible");
       }
+      return;
+    }
+
+    // stickyMode === "always"
+    header.classList.add("nav-fixed");
+    header.classList.toggle("nav-on-hero", fitsInHero);
+    if (isUp) {
+      header.classList.add("nav-visible");
     } else {
-      header.classList.remove("nav-fixed");
       header.classList.remove("nav-visible");
     }
   };
-  if (stickyEnabled) {
+  if (stickyMode !== "none") {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }

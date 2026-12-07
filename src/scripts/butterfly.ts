@@ -10,28 +10,49 @@ document.addEventListener("nav", () => {
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // 1. Optional Butterfly scroll nav-fixed / nav-visible behavior (only when data-sticky-nav="true")
-  const stickyEnabled = header.getAttribute("data-sticky-nav") === "true";
+  // 1. Scroll nav-fixed / nav-visible behavior
+  // "hero" mode: only reveal on scroll-up when the entire navbar still fits inside #page-header canvas
+  const stickyMode = header.getAttribute("data-sticky-mode") || "hero";
+  const navEl = document.getElementById("nav");
   let lastY = window.scrollY;
   const onScroll = () => {
-    if (!stickyEnabled) return;
+    if (stickyMode === "none") return;
     const currentY = window.scrollY;
     const isUp = currentY < lastY;
     lastY = currentY;
 
-    if (currentY > 56) {
-      header.classList.add("nav-fixed");
-      if (isUp) {
-        header.classList.add("nav-visible");
+    const navHeight = navEl ? navEl.offsetHeight || 60 : 60;
+    const fitsInHero = header.getBoundingClientRect().bottom >= navHeight;
+
+    if (currentY <= 56) {
+      header.classList.remove("nav-fixed", "nav-visible", "nav-on-hero");
+      return;
+    }
+
+    if (stickyMode === "hero") {
+      if (fitsInHero) {
+        header.classList.add("nav-fixed", "nav-on-hero");
+        if (isUp) {
+          header.classList.add("nav-visible");
+        } else {
+          header.classList.remove("nav-visible");
+        }
       } else {
         header.classList.remove("nav-visible");
       }
+      return;
+    }
+
+    // stickyMode === "always"
+    header.classList.add("nav-fixed");
+    header.classList.toggle("nav-on-hero", fitsInHero);
+    if (isUp) {
+      header.classList.add("nav-visible");
     } else {
-      header.classList.remove("nav-fixed");
       header.classList.remove("nav-visible");
     }
   };
-  if (stickyEnabled) {
+  if (stickyMode !== "none") {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }

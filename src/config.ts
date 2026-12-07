@@ -32,6 +32,8 @@ export function isMenuGroup(item: ButterflyMenuItem): item is ButterflyMenuGroup
   return "children" in item
 }
 
+export type ButterflyNavStickyMode = "hero" | "always" | "none"
+
 export interface ButterflyNavConfig {
   /** Site title shown on the left side of #nav (maps to Butterfly nav.display_title) */
   displayTitle?: boolean
@@ -39,8 +41,13 @@ export interface ButterflyNavConfig {
   logo?: string
   /** Keep navigation bar pinned instead of hide-on-scroll-down (maps to Butterfly nav.fixed) */
   fixed?: boolean
-  /** Show frosted sticky navbar when scrolling past the hero curtain (default: false — hero only) */
-  stickyOnScroll?: boolean
+  /**
+   * Scroll sticky behavior:
+   * - "hero" (default): reveal on scroll-up only while the full navbar height still sits completely over the hero canvas
+   * - "always": reveal on scroll-up anywhere on the page (classic Butterfly)
+   * - "none": never stick on scroll
+   */
+  stickyMode?: ButterflyNavStickyMode
   /** Navigation items aligned with official Butterfly menu config */
   menu: ButterflyMenuItem[]
 }

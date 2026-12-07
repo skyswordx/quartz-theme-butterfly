@@ -1,4 +1,4 @@
-export { isMenuGroup, type ButterflyAsideConfig, type ButterflyCardShadowPreset, type ButterflyFeedConfig, type ButterflyFriendGroup, type ButterflyFriendLink, type ButterflyHeroConfig, type ButterflyIconName, type ButterflyMenuGroup, type ButterflyMenuItem, type ButterflyMenuLink, type ButterflyNavConfig, type ButterflyProfileButton, type ButterflyProfileConfig, type ButterflySeriesItem, type ButterflySocialLink, type ButterflyThemeConfig, } from "./config";
+export { isMenuGroup, type ButterflyAsideConfig, type ButterflyCardShadowPreset, type ButterflyFeedConfig, type ButterflyFriendGroup, type ButterflyFriendLink, type ButterflyHeroConfig, type ButterflyIconName, type ButterflyMenuGroup, type ButterflyMenuItem, type ButterflyMenuLink, type ButterflyNavConfig, type ButterflyNavStickyMode, type ButterflyProfileButton, type ButterflyProfileConfig, type ButterflySeriesItem, type ButterflySocialLink, type ButterflyThemeConfig, } from "./config";
 export { ButterflyIcon } from "./icons";
 export { ButterflyNavbar, type NavbarProps } from "./components/Navbar";
 export { ButterflyHeroCurtain, type HeroCurtainProps } from "./components/HeroCurtain";

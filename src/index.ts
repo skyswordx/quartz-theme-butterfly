@@ -11,6 +11,7 @@ export {
   type ButterflyMenuItem,
   type ButterflyMenuLink,
   type ButterflyNavConfig,
+  type ButterflyNavStickyMode,
   type ButterflyProfileButton,
   type ButterflyProfileConfig,
   type ButterflySeriesItem,
