@@ -8,11 +8,23 @@ export interface ButterflyPostSummary {
     modifiedLabel?: ComponentChildren;
     tag?: string;
 }
+export interface ButterflySiteStats {
+    posts: number;
+    tags: number;
+    links: number;
+}
+export interface ButterflyTagSummary {
+    name: string;
+    href: string;
+    count: number;
+}
 export interface ButterflyHomeViewProps {
     siteTitle: string;
     config: ButterflyThemeConfig;
     posts: ButterflyPostSummary[];
+    stats?: ButterflySiteStats;
+    tags?: ButterflyTagSummary[];
     searchSlot?: ComponentChildren;
     darkmodeSlot?: ComponentChildren;
 }
-export declare function ButterflyHomeView({ siteTitle, config, posts, searchSlot, darkmodeSlot, }: ButterflyHomeViewProps): import("preact").JSX.Element;
+export declare function ButterflyHomeView({ siteTitle, config, posts, stats, tags, searchSlot, darkmodeSlot, }: ButterflyHomeViewProps): import("preact").JSX.Element;

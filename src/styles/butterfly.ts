@@ -539,14 +539,15 @@ body[data-slug="index"] #quartz-body > footer {
   color: var(--secondary);
 }
 
-/* ===== Home reading feed & profile ===== */
+/* ===== Home reading feed & official Butterfly cards ===== */
 .bf-home .home-reading {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: auto;
-  padding: 72px 32px;
+  padding: 56px 24px 72px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
   scroll-margin-top: 0;
 }
 
@@ -555,12 +556,13 @@ body[data-slug="index"] #quartz-body > footer {
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  padding: 0 4px;
 }
 
 .bf-home .home-section-heading h2 {
   margin: 0;
-  font: 700 24px/1.4 var(--headerFont);
+  font: 700 22px/1.4 var(--headerFont);
 }
 
 .bf-home .home-section-heading > a {
@@ -568,19 +570,44 @@ body[data-slug="index"] #quartz-body > footer {
   white-space: nowrap;
 }
 
-.bf-home .home-post {
-  padding: 28px 0;
-  border-bottom: 1px solid var(--lightgray);
+/* Official Butterfly .recent-post-item cards */
+.bf-home .home-post.recent-post-item {
+  padding: 26px 32px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--bf-card-bg-light);
+  box-shadow: var(--bf-card-shadow);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+:root[saved-theme="dark"] .bf-home .home-post.recent-post-item {
+  background: var(--bf-card-bg-dark);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+.bf-home .home-post.recent-post-item:hover {
+  box-shadow: var(--bf-card-hover-shadow);
+  border-color: var(--secondary);
+}
+
+:root[saved-theme="dark"] .bf-home .home-post.recent-post-item:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
 }
 
 .bf-home .home-post h3 {
-  margin: 10px 0;
+  margin: 0 0 10px;
   font: 700 22px/1.4 var(--headerFont);
 }
 
 .bf-home .home-post h3 a {
   color: var(--dark);
   font-weight: inherit;
+  text-decoration: none;
   transition: color 0.2s;
 }
 
@@ -593,7 +620,7 @@ body[data-slug="index"] #quartz-body > footer {
   flex-wrap: wrap;
   gap: 8px 14px;
   font-size: 12.5px;
-  color: var(--darkgray);
+  color: var(--gray);
   margin-bottom: 12px;
 }
 
@@ -606,56 +633,273 @@ body[data-slug="index"] #quartz-body > footer {
 .bf-home .home-post-meta > span + span::before {
   content: "";
   height: 12px;
-  border-left: 1px solid var(--gray);
+  border-left: 1px solid var(--lightgray);
   margin-right: 9px;
 }
 
 .bf-home .home-post p {
   margin: 0;
   font-size: 14px;
-  line-height: 2;
+  line-height: 1.9;
+  color: var(--darkgray);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.bf-home .home-profile {
-  align-self: start;
+/* Official Butterfly #aside-content & .card-widget */
+.bf-home #aside-content {
+  min-width: 0;
+}
+
+.bf-home #aside-content .sticky_layout {
   position: sticky;
   top: 76px;
-  padding-top: 6px;
 }
 
-.bf-home .home-profile img {
+.bf-home #aside-content .card-widget {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--bf-card-bg-light);
+  box-shadow: var(--bf-card-shadow);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.25s ease;
+}
+
+:root[saved-theme="dark"] .bf-home #aside-content .card-widget {
+  background: var(--bf-card-bg-dark);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+.bf-home #aside-content .card-widget:hover {
+  box-shadow: var(--bf-card-hover-shadow);
+}
+
+.bf-home #aside-content .card-info {
+  text-align: center;
+}
+
+.bf-home #aside-content .card-info .avatar-img {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 14px;
   border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--lightgray);
+}
+
+.bf-home #aside-content .card-info .avatar-img img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
   object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
 }
 
-.bf-home .home-profile h2 {
-  font: 700 22px/1.4 var(--headerFont);
-  margin: 18px 0 12px;
+.bf-home #aside-content .card-info .avatar-img img:hover {
+  transform: rotate(360deg);
 }
 
-.bf-home .home-profile p {
+.bf-home #aside-content .card-info .author-info-name {
+  font-family: var(--headerFont);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.35;
+}
+
+.bf-home #aside-content .card-info .author-info-description {
+  margin-top: 8px;
+}
+
+.bf-home #aside-content .card-info .author-info-description p {
+  margin: 0;
   white-space: pre-line;
-  font-size: 14px;
-  line-height: 2;
-  margin-bottom: 22px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--darkgray);
 }
 
-.bf-home .home-profile > a {
-  font-size: 14px;
+.bf-home #aside-content .card-info .site-data {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0 6px;
 }
 
-.bf-home .home-profile-links {
-  border-top: 1px solid var(--lightgray);
-  margin-top: 24px;
-  padding-top: 18px;
+.bf-home #aside-content .card-info .site-data a {
+  display: block;
+  text-decoration: none;
+  color: var(--dark);
+  transition: color 0.2s ease;
+}
+
+.bf-home #aside-content .card-info .site-data a:hover {
+  color: var(--bf-btn-bg);
+}
+
+.bf-home #aside-content .card-info .site-data .headline {
+  font-size: 13px;
+  color: var(--darkgray);
+  line-height: 1.5;
+}
+
+.bf-home #aside-content .card-info .site-data .length-num {
+  margin-top: 2px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Official Butterfly #card-info-btn (#49b1f5 -> #ff7242 sweep) */
+.bf-home #aside-content .card-info #card-info-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  height: 38px;
+  border-radius: 7px;
+  background-color: var(--bf-btn-bg);
+  color: var(--bf-btn-color);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 0.25s ease;
+}
+
+.bf-home #aside-content .card-info #card-info-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bf-btn-hover-bg);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease-out;
+}
+
+.bf-home #aside-content .card-info #card-info-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.bf-home #aside-content .card-info .card-info-social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.bf-home #aside-content .card-info .card-info-social-icons .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dark);
+  font-size: 19px;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    transform 0.35s ease;
+}
+
+.bf-home #aside-content .card-info .card-info-social-icons .social-icon:hover {
+  color: var(--bf-btn-bg);
+  transform: rotate(360deg);
+}
+
+/* Secondary sidebar cards (tags & series) */
+.bf-home #aside-content .item-headline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--lightgray);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.bf-home #aside-content .card-tag-cloud {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 8px;
+}
+
+.bf-home #aside-content .card-tag-cloud a {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
   font-size: 13px;
+  line-height: 1.7;
+  color: var(--darkgray);
+  background: var(--highlight);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.bf-home #aside-content .card-tag-cloud a:hover {
+  color: #ffffff;
+  background: var(--bf-btn-bg);
+}
+
+.bf-home #aside-content .card-empty {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.bf-home #aside-content .aside-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bf-home #aside-content .aside-list-item {
+  display: block;
+  padding: 10px 0;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--lightgray);
+  transition: color 0.2s ease;
+}
+
+.bf-home #aside-content .aside-list-item:first-child {
+  padding-top: 2px;
+}
+
+.bf-home #aside-content .aside-list-item:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.bf-home #aside-content .aside-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.bf-home #aside-content .aside-list-item:hover .aside-item-title {
+  color: var(--bf-btn-bg);
+}
+
+.bf-home #aside-content .aside-item-date {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.4;
 }
 
 /* ===== Official Butterfly .flink friend links ===== */
@@ -862,14 +1106,16 @@ body[data-slug="index"] #quartz-body > footer {
 
   .bf-home .home-reading {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    padding: 48px 20px;
+    gap: 24px;
+    padding: 36px 16px;
   }
 
-  .bf-home .home-profile {
+  .bf-home .home-post.recent-post-item {
+    padding: 20px 22px;
+  }
+
+  .bf-home #aside-content .sticky_layout {
     position: static;
-    border-top: 1px solid var(--lightgray);
-    padding-top: 28px;
   }
 }
 

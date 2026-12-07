@@ -57,13 +57,46 @@ export interface ButterflyHeroConfig {
   scrollTargetId?: string
 }
 
+export interface ButterflySocialLink {
+  label: string
+  href: string
+  icon: ButterflyIconName
+  external?: boolean
+}
+
+export interface ButterflyProfileButton {
+  label: string
+  href: string
+  icon?: ButterflyIconName
+  external?: boolean
+}
+
 export interface ButterflyProfileConfig {
   name: string
   avatar: string
   description: string
+  /** Official Butterfly #card-info-btn (e.g. Follow Me) */
+  button?: ButterflyProfileButton
+  /** Icon-only social row at bottom of card-info */
+  socials?: ButterflySocialLink[]
   ctaLabel?: string
   ctaHref?: string
   links?: Array<{ label: string; href: string }>
+}
+
+export interface ButterflySeriesItem {
+  title: string
+  href: string
+  date?: string
+}
+
+export interface ButterflyAsideConfig {
+  /** Show auto tag cloud card below author card */
+  showTags?: boolean
+  tagsTitle?: string
+  /** Show curated / series posts card below tag cloud */
+  seriesTitle?: string
+  series?: ButterflySeriesItem[]
 }
 
 export interface ButterflyFeedConfig {
@@ -93,6 +126,7 @@ export interface ButterflyThemeConfig {
   nav: ButterflyNavConfig
   hero: ButterflyHeroConfig
   profile: ButterflyProfileConfig
+  aside?: ButterflyAsideConfig
   feed?: ButterflyFeedConfig
   /** Friend links page slug (default: "link") */
   linksSlug?: string

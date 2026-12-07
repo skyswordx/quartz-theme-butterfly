@@ -1,5 +1,6 @@
 export {
   isMenuGroup,
+  type ButterflyAsideConfig,
   type ButterflyFeedConfig,
   type ButterflyFriendGroup,
   type ButterflyFriendLink,
@@ -9,7 +10,10 @@ export {
   type ButterflyMenuItem,
   type ButterflyMenuLink,
   type ButterflyNavConfig,
+  type ButterflyProfileButton,
   type ButterflyProfileConfig,
+  type ButterflySeriesItem,
+  type ButterflySocialLink,
   type ButterflyThemeConfig,
 } from "./config"
 
@@ -20,6 +24,8 @@ export {
   ButterflyHomeView,
   type ButterflyHomeViewProps,
   type ButterflyPostSummary,
+  type ButterflySiteStats,
+  type ButterflyTagSummary,
 } from "./components/ButterflyHome"
 export { ButterflyFlinkView, type ButterflyFlinkProps } from "./components/ButterflyFlink"
 

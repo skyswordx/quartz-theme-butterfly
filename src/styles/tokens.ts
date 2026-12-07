@@ -34,5 +34,12 @@ html:root {
   --bf-nav-bg-dark: rgba(23, 21, 28, 0.78);
   --bf-dropdown-bg-light: #ffffff;
   --bf-dropdown-bg-dark: #1d1a24;
+  --bf-card-bg-light: #ffffff;
+  --bf-card-bg-dark: #1d1a24;
+  --bf-card-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.05);
+  --bf-card-hover-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.09);
+  --bf-btn-bg: #49b1f5;
+  --bf-btn-hover-bg: #ff7242;
+  --bf-btn-color: #ffffff;
 }
 `

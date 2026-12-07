@@ -250,6 +250,8 @@ function ButterflyHomeView({
   siteTitle,
   config,
   posts,
+  stats,
+  tags = [],
   searchSlot,
   darkmodeSlot
 }) {
@@ -258,6 +260,14 @@ function ButterflyHomeView({
   const allPostsLabel = config.feed?.allPostsLabel ?? "\u5168\u90E8\u6587\u7AE0 \u2197";
   const allPostsHref = config.feed?.allPostsHref ?? "/blog/";
   const defaultTag = config.feed?.defaultTag ?? "\u7B14\u8BB0\u4E0E\u5199\u4F5C";
+  const linksHref = `/${config.linksSlug ?? "link"}`;
+  const postCount = stats?.posts ?? posts.length;
+  const tagCount = stats?.tags ?? tags.length;
+  const linkCount = stats?.links ?? (config.links?.reduce((sum, g) => sum + g.link_list.length, 0) ?? 0);
+  const showTags = config.aside?.showTags ?? true;
+  const tagsTitle = config.aside?.tagsTitle ?? "\u6807\u7B7E";
+  const seriesItems = config.aside?.series ?? [];
+  const seriesTitle = config.aside?.seriesTitle ?? "\u7CFB\u5217\u6587\u7AE0";
   return /* @__PURE__ */ jsxs4("main", { class: "bf-home", children: [
     /* @__PURE__ */ jsx4(
       ButterflyHeroCurtain,
@@ -270,12 +280,12 @@ function ButterflyHomeView({
       }
     ),
     /* @__PURE__ */ jsxs4("div", { class: "home-reading", id: scrollTargetId, children: [
-      /* @__PURE__ */ jsxs4("section", { class: "home-posts", "aria-labelledby": "home-posts-title", children: [
+      /* @__PURE__ */ jsxs4("section", { class: "home-posts recent-posts", "aria-labelledby": "home-posts-title", children: [
         /* @__PURE__ */ jsxs4("div", { class: "home-section-heading", children: [
           /* @__PURE__ */ jsx4("h2", { id: "home-posts-title", children: feedHeading }),
           /* @__PURE__ */ jsx4("a", { href: allPostsHref, children: allPostsLabel })
         ] }),
-        posts.map((post) => /* @__PURE__ */ jsxs4("article", { class: "home-post", children: [
+        posts.map((post) => /* @__PURE__ */ jsxs4("article", { class: "home-post recent-post-item", children: [
           /* @__PURE__ */ jsx4("h3", { children: /* @__PURE__ */ jsx4("a", { href: post.href, children: post.title }) }),
           /* @__PURE__ */ jsxs4("div", { class: "home-post-meta", children: [
             post.createdLabel && /* @__PURE__ */ jsxs4("span", { children: [
@@ -296,21 +306,79 @@ function ButterflyHomeView({
           post.description && /* @__PURE__ */ jsx4("p", { children: post.description })
         ] }))
       ] }),
-      /* @__PURE__ */ jsxs4("aside", { class: "home-profile", "aria-label": "\u5173\u4E8E\u4F5C\u8005", children: [
-        /* @__PURE__ */ jsx4(
-          "img",
-          {
-            src: config.profile.avatar,
-            alt: config.profile.name,
-            width: "88",
-            height: "88",
-            loading: "lazy"
-          }
-        ),
-        /* @__PURE__ */ jsx4("h2", { children: config.profile.name }),
-        /* @__PURE__ */ jsx4("p", { children: config.profile.description }),
-        config.profile.ctaHref && /* @__PURE__ */ jsx4("a", { href: config.profile.ctaHref, children: config.profile.ctaLabel ?? "\u8D70\u8FDB\u6211\u7684\u535A\u5BA2 \u2197" }),
-        config.profile.links && config.profile.links.length > 0 && /* @__PURE__ */ jsx4("div", { class: "home-profile-links", children: config.profile.links.map((link) => /* @__PURE__ */ jsx4("a", { href: link.href, children: link.label })) })
+      /* @__PURE__ */ jsxs4("aside", { id: "aside-content", class: "home-aside", "aria-label": "\u4FA7\u8FB9\u680F", children: [
+        /* @__PURE__ */ jsxs4("div", { class: "card-widget card-info", children: [
+          /* @__PURE__ */ jsx4("div", { class: "avatar-img", children: /* @__PURE__ */ jsx4(
+            "img",
+            {
+              src: config.profile.avatar,
+              alt: config.profile.name,
+              width: "104",
+              height: "104",
+              loading: "lazy"
+            }
+          ) }),
+          /* @__PURE__ */ jsx4("div", { class: "author-info-name", children: config.profile.name }),
+          /* @__PURE__ */ jsx4("div", { class: "author-info-description", children: /* @__PURE__ */ jsx4("p", { children: config.profile.description }) }),
+          /* @__PURE__ */ jsxs4("div", { class: "site-data", children: [
+            /* @__PURE__ */ jsxs4("a", { href: allPostsHref, children: [
+              /* @__PURE__ */ jsx4("div", { class: "headline", children: "\u6587\u7AE0" }),
+              /* @__PURE__ */ jsx4("div", { class: "length-num", children: postCount })
+            ] }),
+            /* @__PURE__ */ jsxs4("a", { href: "/tags/", children: [
+              /* @__PURE__ */ jsx4("div", { class: "headline", children: "\u6807\u7B7E" }),
+              /* @__PURE__ */ jsx4("div", { class: "length-num", children: tagCount })
+            ] }),
+            /* @__PURE__ */ jsxs4("a", { href: linksHref, children: [
+              /* @__PURE__ */ jsx4("div", { class: "headline", children: "\u53CB\u94FE" }),
+              /* @__PURE__ */ jsx4("div", { class: "length-num", children: linkCount })
+            ] })
+          ] }),
+          config.profile.button && /* @__PURE__ */ jsxs4(
+            "a",
+            {
+              id: "card-info-btn",
+              href: config.profile.button.href,
+              target: config.profile.button.external ? "_blank" : void 0,
+              rel: config.profile.button.external ? "noopener noreferrer" : void 0,
+              children: [
+                config.profile.button.icon && /* @__PURE__ */ jsx4(ButterflyIcon, { name: config.profile.button.icon }),
+                /* @__PURE__ */ jsx4("span", { children: config.profile.button.label })
+              ]
+            }
+          ),
+          config.profile.socials && config.profile.socials.length > 0 && /* @__PURE__ */ jsx4("div", { class: "card-info-social-icons", children: config.profile.socials.map((s) => /* @__PURE__ */ jsx4(
+            "a",
+            {
+              class: "social-icon",
+              href: s.href,
+              title: s.label,
+              "aria-label": s.label,
+              target: s.external ? "_blank" : void 0,
+              rel: s.external ? "noopener noreferrer" : void 0,
+              children: /* @__PURE__ */ jsx4(ButterflyIcon, { name: s.icon })
+            }
+          )) })
+        ] }),
+        /* @__PURE__ */ jsxs4("div", { class: "sticky_layout", children: [
+          showTags && /* @__PURE__ */ jsxs4("div", { class: "card-widget card-tags", children: [
+            /* @__PURE__ */ jsxs4("div", { class: "item-headline", children: [
+              /* @__PURE__ */ jsx4(ButterflyIcon, { name: "tag" }),
+              /* @__PURE__ */ jsx4("span", { children: tagsTitle })
+            ] }),
+            /* @__PURE__ */ jsx4("div", { class: "card-tag-cloud", children: tags.length > 0 ? tags.map((t) => /* @__PURE__ */ jsx4("a", { href: t.href, title: `${t.name} (${t.count})`, children: t.name })) : /* @__PURE__ */ jsx4("span", { class: "card-empty", children: "\u6682\u65E0\u6807\u7B7E" }) })
+          ] }),
+          seriesItems.length > 0 && /* @__PURE__ */ jsxs4("div", { class: "card-widget card-series", children: [
+            /* @__PURE__ */ jsxs4("div", { class: "item-headline", children: [
+              /* @__PURE__ */ jsx4(ButterflyIcon, { name: "book" }),
+              /* @__PURE__ */ jsx4("span", { children: seriesTitle })
+            ] }),
+            /* @__PURE__ */ jsx4("div", { class: "aside-list", children: seriesItems.map((item) => /* @__PURE__ */ jsxs4("a", { class: "aside-list-item", href: item.href, children: [
+              /* @__PURE__ */ jsx4("div", { class: "aside-item-title", children: item.title }),
+              item.date && /* @__PURE__ */ jsx4("div", { class: "aside-item-date", children: item.date })
+            ] })) })
+          ] })
+        ] })
       ] })
     ] })
   ] });
@@ -372,6 +440,13 @@ html:root {
   --bf-nav-bg-dark: rgba(23, 21, 28, 0.78);
   --bf-dropdown-bg-light: #ffffff;
   --bf-dropdown-bg-dark: #1d1a24;
+  --bf-card-bg-light: #ffffff;
+  --bf-card-bg-dark: #1d1a24;
+  --bf-card-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.05);
+  --bf-card-hover-shadow: 0 3px 8px 6px rgba(7, 17, 27, 0.09);
+  --bf-btn-bg: #49b1f5;
+  --bf-btn-hover-bg: #ff7242;
+  --bf-btn-color: #ffffff;
 }
 `;
 
@@ -915,14 +990,15 @@ body[data-slug="index"] #quartz-body > footer {
   color: var(--secondary);
 }
 
-/* ===== Home reading feed & profile ===== */
+/* ===== Home reading feed & official Butterfly cards ===== */
 .bf-home .home-reading {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: auto;
-  padding: 72px 32px;
+  padding: 56px 24px 72px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
   scroll-margin-top: 0;
 }
 
@@ -931,12 +1007,13 @@ body[data-slug="index"] #quartz-body > footer {
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  padding: 0 4px;
 }
 
 .bf-home .home-section-heading h2 {
   margin: 0;
-  font: 700 24px/1.4 var(--headerFont);
+  font: 700 22px/1.4 var(--headerFont);
 }
 
 .bf-home .home-section-heading > a {
@@ -944,19 +1021,44 @@ body[data-slug="index"] #quartz-body > footer {
   white-space: nowrap;
 }
 
-.bf-home .home-post {
-  padding: 28px 0;
-  border-bottom: 1px solid var(--lightgray);
+/* Official Butterfly .recent-post-item cards */
+.bf-home .home-post.recent-post-item {
+  padding: 26px 32px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--bf-card-bg-light);
+  box-shadow: var(--bf-card-shadow);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+:root[saved-theme="dark"] .bf-home .home-post.recent-post-item {
+  background: var(--bf-card-bg-dark);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+.bf-home .home-post.recent-post-item:hover {
+  box-shadow: var(--bf-card-hover-shadow);
+  border-color: var(--secondary);
+}
+
+:root[saved-theme="dark"] .bf-home .home-post.recent-post-item:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
 }
 
 .bf-home .home-post h3 {
-  margin: 10px 0;
+  margin: 0 0 10px;
   font: 700 22px/1.4 var(--headerFont);
 }
 
 .bf-home .home-post h3 a {
   color: var(--dark);
   font-weight: inherit;
+  text-decoration: none;
   transition: color 0.2s;
 }
 
@@ -969,7 +1071,7 @@ body[data-slug="index"] #quartz-body > footer {
   flex-wrap: wrap;
   gap: 8px 14px;
   font-size: 12.5px;
-  color: var(--darkgray);
+  color: var(--gray);
   margin-bottom: 12px;
 }
 
@@ -982,56 +1084,273 @@ body[data-slug="index"] #quartz-body > footer {
 .bf-home .home-post-meta > span + span::before {
   content: "";
   height: 12px;
-  border-left: 1px solid var(--gray);
+  border-left: 1px solid var(--lightgray);
   margin-right: 9px;
 }
 
 .bf-home .home-post p {
   margin: 0;
   font-size: 14px;
-  line-height: 2;
+  line-height: 1.9;
+  color: var(--darkgray);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.bf-home .home-profile {
-  align-self: start;
+/* Official Butterfly #aside-content & .card-widget */
+.bf-home #aside-content {
+  min-width: 0;
+}
+
+.bf-home #aside-content .sticky_layout {
   position: sticky;
   top: 76px;
-  padding-top: 6px;
 }
 
-.bf-home .home-profile img {
+.bf-home #aside-content .card-widget {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--bf-card-bg-light);
+  box-shadow: var(--bf-card-shadow);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.25s ease;
+}
+
+:root[saved-theme="dark"] .bf-home #aside-content .card-widget {
+  background: var(--bf-card-bg-dark);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+.bf-home #aside-content .card-widget:hover {
+  box-shadow: var(--bf-card-hover-shadow);
+}
+
+.bf-home #aside-content .card-info {
+  text-align: center;
+}
+
+.bf-home #aside-content .card-info .avatar-img {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 14px;
   border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--lightgray);
+}
+
+.bf-home #aside-content .card-info .avatar-img img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
   object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
 }
 
-.bf-home .home-profile h2 {
-  font: 700 22px/1.4 var(--headerFont);
-  margin: 18px 0 12px;
+.bf-home #aside-content .card-info .avatar-img img:hover {
+  transform: rotate(360deg);
 }
 
-.bf-home .home-profile p {
+.bf-home #aside-content .card-info .author-info-name {
+  font-family: var(--headerFont);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.35;
+}
+
+.bf-home #aside-content .card-info .author-info-description {
+  margin-top: 8px;
+}
+
+.bf-home #aside-content .card-info .author-info-description p {
+  margin: 0;
   white-space: pre-line;
-  font-size: 14px;
-  line-height: 2;
-  margin-bottom: 22px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--darkgray);
 }
 
-.bf-home .home-profile > a {
-  font-size: 14px;
+.bf-home #aside-content .card-info .site-data {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0 6px;
 }
 
-.bf-home .home-profile-links {
-  border-top: 1px solid var(--lightgray);
-  margin-top: 24px;
-  padding-top: 18px;
+.bf-home #aside-content .card-info .site-data a {
+  display: block;
+  text-decoration: none;
+  color: var(--dark);
+  transition: color 0.2s ease;
+}
+
+.bf-home #aside-content .card-info .site-data a:hover {
+  color: var(--bf-btn-bg);
+}
+
+.bf-home #aside-content .card-info .site-data .headline {
+  font-size: 13px;
+  color: var(--darkgray);
+  line-height: 1.5;
+}
+
+.bf-home #aside-content .card-info .site-data .length-num {
+  margin-top: 2px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Official Butterfly #card-info-btn (#49b1f5 -> #ff7242 sweep) */
+.bf-home #aside-content .card-info #card-info-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  height: 38px;
+  border-radius: 7px;
+  background-color: var(--bf-btn-bg);
+  color: var(--bf-btn-color);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 0.25s ease;
+}
+
+.bf-home #aside-content .card-info #card-info-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bf-btn-hover-bg);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease-out;
+}
+
+.bf-home #aside-content .card-info #card-info-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.bf-home #aside-content .card-info .card-info-social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.bf-home #aside-content .card-info .card-info-social-icons .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dark);
+  font-size: 19px;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    transform 0.35s ease;
+}
+
+.bf-home #aside-content .card-info .card-info-social-icons .social-icon:hover {
+  color: var(--bf-btn-bg);
+  transform: rotate(360deg);
+}
+
+/* Secondary sidebar cards (tags & series) */
+.bf-home #aside-content .item-headline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--lightgray);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.bf-home #aside-content .card-tag-cloud {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 8px;
+}
+
+.bf-home #aside-content .card-tag-cloud a {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
   font-size: 13px;
+  line-height: 1.7;
+  color: var(--darkgray);
+  background: var(--highlight);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.bf-home #aside-content .card-tag-cloud a:hover {
+  color: #ffffff;
+  background: var(--bf-btn-bg);
+}
+
+.bf-home #aside-content .card-empty {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.bf-home #aside-content .aside-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bf-home #aside-content .aside-list-item {
+  display: block;
+  padding: 10px 0;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--lightgray);
+  transition: color 0.2s ease;
+}
+
+.bf-home #aside-content .aside-list-item:first-child {
+  padding-top: 2px;
+}
+
+.bf-home #aside-content .aside-list-item:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.bf-home #aside-content .aside-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.bf-home #aside-content .aside-list-item:hover .aside-item-title {
+  color: var(--bf-btn-bg);
+}
+
+.bf-home #aside-content .aside-item-date {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.4;
 }
 
 /* ===== Official Butterfly .flink friend links ===== */
@@ -1238,14 +1557,16 @@ body[data-slug="index"] #quartz-body > footer {
 
   .bf-home .home-reading {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    padding: 48px 20px;
+    gap: 24px;
+    padding: 36px 16px;
   }
 
-  .bf-home .home-profile {
+  .bf-home .home-post.recent-post-item {
+    padding: 20px 22px;
+  }
+
+  .bf-home #aside-content .sticky_layout {
     position: static;
-    border-top: 1px solid var(--lightgray);
-    padding-top: 28px;
   }
 }
 
