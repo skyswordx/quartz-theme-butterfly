@@ -89,7 +89,6 @@ body[data-slug="index"] #quartz-body > footer {
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  isolation: isolate;
   transition: all 0.5s;
 }
 

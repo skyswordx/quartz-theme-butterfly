@@ -210,7 +210,8 @@ function ButterflyHeroCurtain({
 }) {
   const scrollTargetId = hero.scrollTargetId ?? "latest";
   const hasMask = hero.mask ?? true;
-  const fixedClass = nav.fixed ? " fixed" : "";
+  const stickyOnScroll = nav.stickyOnScroll ?? false;
+  const fixedClass = stickyOnScroll && nav.fixed ? " fixed" : "";
   const maskClass = hasMask ? " has-mask" : "";
   const initialSubtitle = hero.subtitles[0] ?? "";
   return /* @__PURE__ */ jsxs3(
@@ -219,6 +220,7 @@ function ButterflyHeroCurtain({
       id: "page-header",
       class: `full_page${maskClass}${fixedClass}`,
       "data-scroll-target": scrollTargetId,
+      "data-sticky-nav": stickyOnScroll ? "true" : "false",
       style: `background-image: url('${hero.wallpaper}')`,
       "aria-label": hero.wallpaperAlt ?? hero.title,
       children: [
@@ -541,7 +543,6 @@ body[data-slug="index"] #quartz-body > footer {
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  isolation: isolate;
   transition: all 0.5s;
 }
 
@@ -1609,9 +1610,11 @@ document.addEventListener("nav", () => {
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // 1. Official Butterfly scroll nav-fixed / nav-visible behavior
+  // 1. Optional Butterfly scroll nav-fixed / nav-visible behavior (only when data-sticky-nav="true")
+  const stickyEnabled = header.getAttribute("data-sticky-nav") === "true";
   let lastY = window.scrollY;
   const onScroll = () => {
+    if (!stickyEnabled) return;
     const currentY = window.scrollY;
     const isUp = currentY < lastY;
     lastY = currentY;
@@ -1628,8 +1631,10 @@ document.addEventListener("nav", () => {
       header.classList.remove("nav-visible");
     }
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if (stickyEnabled) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
   // 2. Typed subtitle animation
   const typedEl = header.querySelector("#subtitle");

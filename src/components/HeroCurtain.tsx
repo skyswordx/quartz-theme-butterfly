@@ -20,7 +20,8 @@ export function ButterflyHeroCurtain({
 }: HeroCurtainProps) {
   const scrollTargetId = hero.scrollTargetId ?? "latest"
   const hasMask = hero.mask ?? true
-  const fixedClass = nav.fixed ? " fixed" : ""
+  const stickyOnScroll = nav.stickyOnScroll ?? false
+  const fixedClass = stickyOnScroll && nav.fixed ? " fixed" : ""
   const maskClass = hasMask ? " has-mask" : ""
   const initialSubtitle = hero.subtitles[0] ?? ""
 
@@ -29,6 +30,7 @@ export function ButterflyHeroCurtain({
       id="page-header"
       class={`full_page${maskClass}${fixedClass}`}
       data-scroll-target={scrollTargetId}
+      data-sticky-nav={stickyOnScroll ? "true" : "false"}
       style={`background-image: url('${hero.wallpaper}')`}
       aria-label={hero.wallpaperAlt ?? hero.title}
     >

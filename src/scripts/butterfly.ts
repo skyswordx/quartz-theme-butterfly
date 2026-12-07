@@ -10,9 +10,11 @@ document.addEventListener("nav", () => {
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // 1. Official Butterfly scroll nav-fixed / nav-visible behavior
+  // 1. Optional Butterfly scroll nav-fixed / nav-visible behavior (only when data-sticky-nav="true")
+  const stickyEnabled = header.getAttribute("data-sticky-nav") === "true";
   let lastY = window.scrollY;
   const onScroll = () => {
+    if (!stickyEnabled) return;
     const currentY = window.scrollY;
     const isUp = currentY < lastY;
     lastY = currentY;
@@ -29,8 +31,10 @@ document.addEventListener("nav", () => {
       header.classList.remove("nav-visible");
     }
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if (stickyEnabled) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
   // 2. Typed subtitle animation
   const typedEl = header.querySelector("#subtitle");

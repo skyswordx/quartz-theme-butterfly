@@ -19,6 +19,8 @@ export interface ButterflyNavConfig {
     logo?: string;
     /** Keep navigation bar pinned instead of hide-on-scroll-down (maps to Butterfly nav.fixed) */
     fixed?: boolean;
+    /** Show frosted sticky navbar when scrolling past the hero curtain (default: false — hero only) */
+    stickyOnScroll?: boolean;
     /** Navigation items aligned with official Butterfly menu config */
     menu: ButterflyMenuItem[];
 }
