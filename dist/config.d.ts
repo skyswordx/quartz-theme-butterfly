@@ -1,0 +1,63 @@
+export type ButterflyIconName = "home" | "compass" | "book" | "archive" | "tag" | "folder" | "list" | "message" | "user" | "link" | "github" | "rss" | "mail";
+export interface ButterflyMenuLink {
+    label: string;
+    href: string;
+    icon?: ButterflyIconName;
+    external?: boolean;
+}
+export interface ButterflyMenuGroup {
+    label: string;
+    icon?: ButterflyIconName;
+    children: ButterflyMenuLink[];
+}
+export type ButterflyMenuItem = ButterflyMenuLink | ButterflyMenuGroup;
+export declare function isMenuGroup(item: ButterflyMenuItem): item is ButterflyMenuGroup;
+export interface ButterflyNavConfig {
+    /** Site title shown on the left side of #nav (maps to Butterfly nav.display_title) */
+    displayTitle?: boolean;
+    /** Optional logo image URL (maps to Butterfly nav.logo) */
+    logo?: string;
+    /** Keep navigation bar pinned instead of hide-on-scroll-down (maps to Butterfly nav.fixed) */
+    fixed?: boolean;
+    /** Navigation items aligned with official Butterfly menu config */
+    menu: ButterflyMenuItem[];
+}
+export interface ButterflyHeroConfig {
+    /** Full-screen hero wallpaper URL (maps to Butterfly index_img) */
+    wallpaper: string;
+    wallpaperAlt?: string;
+    /** Main title on hero curtain (#site-title) */
+    title: string;
+    /** Subtitle line(s) for typed animation (#site-subtitle) */
+    subtitles: string[];
+    /** Enable dark mask overlay on hero curtain (maps to Butterfly mask.header) */
+    mask?: boolean;
+    /** Target element id for the bottom scroll-down arrow */
+    scrollTargetId?: string;
+}
+export interface ButterflyProfileConfig {
+    name: string;
+    avatar: string;
+    description: string;
+    ctaLabel?: string;
+    ctaHref?: string;
+    links?: Array<{
+        label: string;
+        href: string;
+    }>;
+}
+export interface ButterflyFeedConfig {
+    heading?: string;
+    allPostsLabel?: string;
+    allPostsHref?: string;
+    /** Prefix used to filter blog posts from Quartz allFiles (default: "blog/") */
+    blogPrefix?: string;
+    maxPosts?: number;
+    defaultTag?: string;
+}
+export interface ButterflyThemeConfig {
+    nav: ButterflyNavConfig;
+    hero: ButterflyHeroConfig;
+    profile: ButterflyProfileConfig;
+    feed?: ButterflyFeedConfig;
+}
