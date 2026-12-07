@@ -1,0 +1,29 @@
+{
+  "name": "quartz-theme-butterfly",
+  "version": "0.1.0",
+  "description": "A modular Hexo Butterfly-inspired theme framework for Quartz 4",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skyswordx/quartz-theme-butterfly.git"
+  },
+  "keywords": [
+    "quartz",
+    "quartz-theme",
+    "butterfly",
+    "hexo-theme-butterfly",
+    "blog-theme"
+  ],
+  "peerDependencies": {
+    "preact": ">=10.0.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  }
+}
