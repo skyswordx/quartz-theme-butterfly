@@ -76,9 +76,26 @@ export interface ButterflyFeedConfig {
   defaultTag?: string
 }
 
+export interface ButterflyFriendLink {
+  name: string
+  link: string
+  avatar: string
+  descr: string
+}
+
+export interface ButterflyFriendGroup {
+  class_name: string
+  class_desc?: string
+  link_list: ButterflyFriendLink[]
+}
+
 export interface ButterflyThemeConfig {
   nav: ButterflyNavConfig
   hero: ButterflyHeroConfig
   profile: ButterflyProfileConfig
   feed?: ButterflyFeedConfig
+  /** Friend links page slug (default: "link") */
+  linksSlug?: string
+  /** Friend link groups aligned with official Butterfly _data/link.yml */
+  links?: ButterflyFriendGroup[]
 }

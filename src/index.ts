@@ -1,6 +1,8 @@
 export {
   isMenuGroup,
   type ButterflyFeedConfig,
+  type ButterflyFriendGroup,
+  type ButterflyFriendLink,
   type ButterflyHeroConfig,
   type ButterflyIconName,
   type ButterflyMenuGroup,
@@ -19,6 +21,7 @@ export {
   type ButterflyHomeViewProps,
   type ButterflyPostSummary,
 } from "./components/ButterflyHome"
+export { ButterflyFlinkView, type ButterflyFlinkProps } from "./components/ButterflyFlink"
 
 export { butterflyWebfontLinks, butterflyTokenCss } from "./styles/tokens"
 export { butterflyCss } from "./styles/butterfly"

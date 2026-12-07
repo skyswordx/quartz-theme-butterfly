@@ -316,6 +316,30 @@ function ButterflyHomeView({
   ] });
 }
 
+// src/components/ButterflyFlink.tsx
+import { jsx as jsx5, jsxs as jsxs5 } from "preact/jsx-runtime";
+function ButterflyFlinkView({ groups }) {
+  return /* @__PURE__ */ jsx5("div", { class: "bf-flink flink", children: groups.map((group) => /* @__PURE__ */ jsxs5("section", { class: "flink-group", children: [
+    /* @__PURE__ */ jsx5("h2", { class: "flink-name", children: group.class_name }),
+    group.class_desc && /* @__PURE__ */ jsx5("div", { class: "flink-desc", children: group.class_desc }),
+    /* @__PURE__ */ jsx5("div", { class: "flink-list", children: group.link_list.map((item) => /* @__PURE__ */ jsx5("div", { class: "flink-list-item", children: /* @__PURE__ */ jsxs5("a", { href: item.link, title: item.name, target: "_blank", rel: "noopener noreferrer", children: [
+      /* @__PURE__ */ jsx5("div", { class: "flink-item-icon", children: /* @__PURE__ */ jsx5(
+        "img",
+        {
+          src: item.avatar,
+          alt: item.name,
+          loading: "lazy",
+          referrerPolicy: "no-referrer"
+        }
+      ) }),
+      /* @__PURE__ */ jsxs5("div", { class: "flink-item-info", children: [
+        /* @__PURE__ */ jsx5("div", { class: "flink-item-name", children: item.name }),
+        /* @__PURE__ */ jsx5("div", { class: "flink-item-desc", title: item.descr, children: item.descr })
+      ] })
+    ] }) })) })
+  ] })) });
+}
+
 // src/styles/tokens.ts
 var butterflyWebfontLinks = [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -1010,6 +1034,139 @@ body[data-slug="index"] #quartz-body > footer {
   font-size: 13px;
 }
 
+/* ===== Official Butterfly .flink friend links ===== */
+.bf-flink {
+  margin: 0 0 28px;
+}
+
+.bf-flink .flink-group + .flink-group {
+  margin-top: 28px;
+}
+
+.bf-flink .flink-name {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.4;
+}
+
+.bf-flink .flink-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--darkgray);
+  line-height: 1.6;
+}
+
+.bf-flink .flink-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bf-flink .flink-list-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  isolation: isolate;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bf-flink .flink-list-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--highlight);
+  transform: scale(0);
+  border-radius: 10px;
+  transition: transform 0.28s ease-out;
+}
+
+.bf-flink .flink-list-item:hover {
+  border-color: var(--secondary);
+  box-shadow: 0 6px 18px rgba(37, 33, 45, 0.08);
+}
+
+.bf-flink .flink-list-item:hover::before,
+.bf-flink .flink-list-item:focus-within::before {
+  transform: scale(1);
+}
+
+.bf-flink .flink-list-item a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 90px;
+  padding: 0 14px;
+  color: var(--dark);
+  text-decoration: none;
+  background: transparent;
+}
+
+.bf-flink .flink-item-icon {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--lightgray);
+  transition:
+    width 0.28s ease-out,
+    margin 0.28s ease-out,
+    opacity 0.22s ease;
+}
+
+.bf-flink .flink-list-item:hover .flink-item-icon {
+  width: 0;
+  margin-right: -14px;
+  opacity: 0;
+}
+
+.bf-flink .flink-item-icon img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.bf-flink .flink-item-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.bf-flink .flink-item-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bf-flink .flink-item-desc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--darkgray);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .bf-flink .flink-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ===== Keyframes aligned with Butterfly ===== */
 @keyframes bf-sub-menus {
   0% {
@@ -1217,6 +1374,7 @@ document.addEventListener("nav", () => {
 });
 `;
 export {
+  ButterflyFlinkView,
   ButterflyHeroCurtain,
   ButterflyHomeView,
   ButterflyIcon,
