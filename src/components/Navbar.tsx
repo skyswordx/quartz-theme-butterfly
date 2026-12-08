@@ -22,6 +22,8 @@ export function ButterflyNavbar({ siteTitle, nav, searchSlot, darkmodeSlot }: Na
         </span>
 
         <div id="menus">
+          {searchSlot && <div class="bf-nav-tools bf-nav-search">{searchSlot}</div>}
+
           <div class="menus_items">
             {nav.menu.map((item) =>
               isMenuGroup(item) ? (
@@ -63,12 +65,7 @@ export function ButterflyNavbar({ siteTitle, nav, searchSlot, darkmodeSlot }: Na
             )}
           </div>
 
-          {(searchSlot || darkmodeSlot) && (
-            <div class="bf-nav-tools">
-              {searchSlot}
-              {darkmodeSlot}
-            </div>
-          )}
+          {darkmodeSlot && <div class="bf-nav-tools bf-nav-darkmode">{darkmodeSlot}</div>}
 
           <button
             id="toggle-menu"

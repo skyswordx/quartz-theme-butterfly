@@ -75,6 +75,18 @@ function ButterflyIcon({
         /* @__PURE__ */ jsx("rect", { x: "3", y: "5", width: "18", height: "14", rx: "2" }),
         /* @__PURE__ */ jsx("path", { d: "m3 7 9 6 9-6" })
       ] });
+    case "heart":
+      return /* @__PURE__ */ jsx("svg", { ...common, children: /* @__PURE__ */ jsx("path", { d: "M12 20.5s-7.5-4.8-9.2-9.2A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 5.1c-1.7 4.4-9.2 9.2-9.2 9.2Z" }) });
+    case "train":
+      return /* @__PURE__ */ jsxs("svg", { ...common, children: [
+        /* @__PURE__ */ jsx("rect", { x: "5", y: "3", width: "14", height: "14", rx: "3" }),
+        /* @__PURE__ */ jsx("path", { d: "M5 11h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4" })
+      ] });
+    case "info":
+      return /* @__PURE__ */ jsxs("svg", { ...common, children: [
+        /* @__PURE__ */ jsx("circle", { cx: "12", cy: "12", r: "9" }),
+        /* @__PURE__ */ jsx("path", { d: "M12 11v5M12 8h.01" })
+      ] });
     case "chevron-down":
       return /* @__PURE__ */ jsx("svg", { ...common, children: /* @__PURE__ */ jsx("path", { d: "m6 9 6 6 6-6" }) });
     case "angle-down":
@@ -107,6 +119,7 @@ function ButterflyNavbar({ siteTitle, nav, searchSlot, darkmodeSlot }) {
         displayTitle && /* @__PURE__ */ jsx2("span", { class: "site-name", children: siteTitle })
       ] }) }),
       /* @__PURE__ */ jsxs2("div", { id: "menus", children: [
+        searchSlot && /* @__PURE__ */ jsx2("div", { class: "bf-nav-tools bf-nav-search", children: searchSlot }),
         /* @__PURE__ */ jsx2("div", { class: "menus_items", children: nav.menu.map(
           (item) => isMenuGroup(item) ? /* @__PURE__ */ jsxs2("div", { class: "menus_item", children: [
             /* @__PURE__ */ jsxs2("span", { class: "site-page group", tabIndex: 0, children: [
@@ -141,10 +154,7 @@ function ButterflyNavbar({ siteTitle, nav, searchSlot, darkmodeSlot }) {
             }
           ) })
         ) }),
-        (searchSlot || darkmodeSlot) && /* @__PURE__ */ jsxs2("div", { class: "bf-nav-tools", children: [
-          searchSlot,
-          darkmodeSlot
-        ] }),
+        darkmodeSlot && /* @__PURE__ */ jsx2("div", { class: "bf-nav-tools bf-nav-darkmode", children: darkmodeSlot }),
         /* @__PURE__ */ jsx2(
           "button",
           {
@@ -744,6 +754,10 @@ body[data-slug="index"] #quartz-body > footer {
   align-items: center;
   gap: 16px;
   margin-left: 18px;
+}
+
+#page-header #nav .bf-nav-tools.bf-nav-search {
+  margin-left: 0;
 }
 
 #page-header #nav .bf-nav-tools .search {

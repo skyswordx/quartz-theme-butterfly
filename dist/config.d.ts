@@ -1,4 +1,4 @@
-export type ButterflyIconName = "home" | "compass" | "book" | "archive" | "tag" | "folder" | "list" | "message" | "user" | "link" | "github" | "rss" | "mail";
+export type ButterflyIconName = "home" | "compass" | "book" | "archive" | "tag" | "folder" | "list" | "message" | "user" | "link" | "github" | "rss" | "mail" | "heart" | "train" | "info";
 export interface ButterflyMenuLink {
     label: string;
     href: string;

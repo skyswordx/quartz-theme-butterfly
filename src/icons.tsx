@@ -108,6 +108,26 @@ export function ButterflyIcon({
           <path d="m3 7 9 6 9-6" />
         </svg>
       )
+    case "heart":
+      return (
+        <svg {...common}>
+          <path d="M12 20.5s-7.5-4.8-9.2-9.2A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 5.1c-1.7 4.4-9.2 9.2-9.2 9.2Z" />
+        </svg>
+      )
+    case "train":
+      return (
+        <svg {...common}>
+          <rect x="5" y="3" width="14" height="14" rx="3" />
+          <path d="M5 11h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4" />
+        </svg>
+      )
+    case "info":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </svg>
+      )
     case "chevron-down":
       return (
         <svg {...common}>

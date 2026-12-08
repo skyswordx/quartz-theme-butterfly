@@ -12,6 +12,9 @@ export type ButterflyIconName =
   | "github"
   | "rss"
   | "mail"
+  | "heart"
+  | "train"
+  | "info"
 
 export interface ButterflyMenuLink {
   label: string

@@ -292,6 +292,10 @@ body[data-slug="index"] #quartz-body > footer {
   margin-left: 18px;
 }
 
+#page-header #nav .bf-nav-tools.bf-nav-search {
+  margin-left: 0;
+}
+
 #page-header #nav .bf-nav-tools .search {
   width: auto;
   min-width: 0;
