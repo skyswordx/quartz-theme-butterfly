@@ -24,6 +24,8 @@ export function ButterflyHeroCurtain({
   const fixedClass = stickyMode === "always" && nav.fixed ? " fixed" : ""
   const maskClass = hasMask ? " has-mask" : ""
   const initialSubtitle = hero.subtitles[0] ?? ""
+  const wallpapers = Array.isArray(hero.wallpaper) ? hero.wallpaper : [hero.wallpaper]
+  const primaryWallpaper = wallpapers[0] ?? ""
 
   return (
     <header
@@ -31,7 +33,8 @@ export function ButterflyHeroCurtain({
       class={`full_page${maskClass}${fixedClass}`}
       data-scroll-target={scrollTargetId}
       data-sticky-mode={stickyMode}
-      style={`background-image: url('${hero.wallpaper}')`}
+      data-wallpapers={wallpapers.length > 1 ? JSON.stringify(wallpapers) : undefined}
+      style={`background-image: url('${primaryWallpaper}')`}
       aria-label={hero.wallpaperAlt ?? hero.title}
     >
       <ButterflyNavbar

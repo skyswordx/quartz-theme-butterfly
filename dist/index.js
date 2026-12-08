@@ -224,6 +224,8 @@ function ButterflyHeroCurtain({
   const fixedClass = stickyMode === "always" && nav.fixed ? " fixed" : "";
   const maskClass = hasMask ? " has-mask" : "";
   const initialSubtitle = hero.subtitles[0] ?? "";
+  const wallpapers = Array.isArray(hero.wallpaper) ? hero.wallpaper : [hero.wallpaper];
+  const primaryWallpaper = wallpapers[0] ?? "";
   return /* @__PURE__ */ jsxs3(
     "header",
     {
@@ -231,7 +233,8 @@ function ButterflyHeroCurtain({
       class: `full_page${maskClass}${fixedClass}`,
       "data-scroll-target": scrollTargetId,
       "data-sticky-mode": stickyMode,
-      style: `background-image: url('${hero.wallpaper}')`,
+      "data-wallpapers": wallpapers.length > 1 ? JSON.stringify(wallpapers) : void 0,
+      style: `background-image: url('${primaryWallpaper}')`,
       "aria-label": hero.wallpaperAlt ?? hero.title,
       children: [
         /* @__PURE__ */ jsx3(
@@ -1621,6 +1624,29 @@ var butterflyScript = `
 document.addEventListener("nav", () => {
   const header = document.getElementById("page-header");
   if (!header) return;
+
+  // 0. Random hero wallpaper selection (preloaded before swap, avoids repeating last visit)
+  const rawWallpapers = header.getAttribute("data-wallpapers");
+  if (rawWallpapers) {
+    try {
+      const list = JSON.parse(rawWallpapers).filter(Boolean);
+      if (list.length > 1) {
+        const key = "bf_last_wallpaper";
+        const last = sessionStorage.getItem(key);
+        const candidates = list.filter((u) => u !== last);
+        const pool = candidates.length > 0 ? candidates : list;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        sessionStorage.setItem(key, chosen);
+        const img = new Image();
+        img.onload = () => {
+          header.style.backgroundImage = "url('" + chosen + "')";
+        };
+        img.src = chosen;
+      }
+    } catch {
+      // ignore invalid JSON
+    }
+  }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 

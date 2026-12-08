@@ -8,6 +8,29 @@ document.addEventListener("nav", () => {
   const header = document.getElementById("page-header");
   if (!header) return;
 
+  // 0. Random hero wallpaper selection (preloaded before swap, avoids repeating last visit)
+  const rawWallpapers = header.getAttribute("data-wallpapers");
+  if (rawWallpapers) {
+    try {
+      const list = JSON.parse(rawWallpapers).filter(Boolean);
+      if (list.length > 1) {
+        const key = "bf_last_wallpaper";
+        const last = sessionStorage.getItem(key);
+        const candidates = list.filter((u) => u !== last);
+        const pool = candidates.length > 0 ? candidates : list;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        sessionStorage.setItem(key, chosen);
+        const img = new Image();
+        img.onload = () => {
+          header.style.backgroundImage = "url('" + chosen + "')";
+        };
+        img.src = chosen;
+      }
+    } catch {
+      // ignore invalid JSON
+    }
+  }
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // 1. Scroll nav-fixed / nav-visible behavior

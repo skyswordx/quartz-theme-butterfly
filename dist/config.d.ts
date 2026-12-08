@@ -31,8 +31,8 @@ export interface ButterflyNavConfig {
     menu: ButterflyMenuItem[];
 }
 export interface ButterflyHeroConfig {
-    /** Full-screen hero wallpaper URL (maps to Butterfly index_img) */
-    wallpaper: string;
+    /** Full-screen hero wallpaper URL or array of URLs (random on each visit, aligned with Butterfly) */
+    wallpaper: string | string[];
     wallpaperAlt?: string;
     /** Main title on hero curtain (#site-title) */
     title: string;
