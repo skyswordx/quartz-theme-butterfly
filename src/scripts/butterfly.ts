@@ -1,4 +1,27 @@
 /**
+ * Head-blocking script (beforeDOMLoaded) that selects a random hero wallpaper
+ * BEFORE first paint so refreshing never flashes wallpaper A before switching to B.
+ */
+export function createButterflyBeforeDOMLoaded(wallpapers: string | string[]): string {
+  const list = (Array.isArray(wallpapers) ? wallpapers : [wallpapers]).filter(Boolean)
+  if (list.length <= 1) return ""
+  return `
+;(function () {
+  var list = ${JSON.stringify(list)};
+  var key = "bf_last_wallpaper";
+  var last = null;
+  try { last = sessionStorage.getItem(key); } catch (e) {}
+  var candidates = list.filter(function (u) { return u !== last; });
+  var pool = candidates.length > 0 ? candidates : list;
+  var chosen = pool[Math.floor(Math.random() * pool.length)];
+  try { sessionStorage.setItem(key, chosen); } catch (e) {}
+  document.documentElement.style.setProperty("--bf-hero-bg", "url('" + chosen + "')");
+  window.__bfHeroBgPicked = true;
+})();
+`
+}
+
+/**
  * Client-side interaction script for quartz-theme-butterfly.
  * Ported from hexo-theme-butterfly (scroll nav-fixed/nav-visible, typed subtitle,
  * smooth scroll-down, mobile drawer) and integrated with Quartz SPA navigation.
@@ -8,26 +31,27 @@ document.addEventListener("nav", () => {
   const header = document.getElementById("page-header");
   if (!header) return;
 
-  // 0. Random hero wallpaper selection (preloaded before swap, avoids repeating last visit)
-  const rawWallpapers = header.getAttribute("data-wallpapers");
-  if (rawWallpapers) {
-    try {
-      const list = JSON.parse(rawWallpapers).filter(Boolean);
-      if (list.length > 1) {
-        const key = "bf_last_wallpaper";
-        const last = sessionStorage.getItem(key);
-        const candidates = list.filter((u) => u !== last);
-        const pool = candidates.length > 0 ? candidates : list;
-        const chosen = pool[Math.floor(Math.random() * pool.length)];
-        sessionStorage.setItem(key, chosen);
-        const img = new Image();
-        img.onload = () => {
-          header.style.backgroundImage = "url('" + chosen + "')";
-        };
-        img.src = chosen;
+  // On SPA navigation back to home (after initial load), pick a fresh random wallpaper cleanly.
+  // On initial page load, beforeDOMLoaded already set --bf-hero-bg before first paint (zero flash).
+  if (window.__bfHeroBgPicked) {
+    window.__bfHeroBgPicked = false;
+  } else {
+    const rawWallpapers = header.getAttribute("data-wallpapers");
+    if (rawWallpapers) {
+      try {
+        const list = JSON.parse(rawWallpapers).filter(Boolean);
+        if (list.length > 1) {
+          const key = "bf_last_wallpaper";
+          const last = sessionStorage.getItem(key);
+          const candidates = list.filter((u) => u !== last);
+          const pool = candidates.length > 0 ? candidates : list;
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          sessionStorage.setItem(key, chosen);
+          document.documentElement.style.setProperty("--bf-hero-bg", "url('" + chosen + "')");
+        }
+      } catch {
+        // ignore invalid JSON
       }
-    } catch {
-      // ignore invalid JSON
     }
   }
 

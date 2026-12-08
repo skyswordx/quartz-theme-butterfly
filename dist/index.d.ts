@@ -6,4 +6,4 @@ export { ButterflyHomeView, type ButterflyHomeViewProps, type ButterflyPostSumma
 export { ButterflyFlinkView, type ButterflyFlinkProps } from "./components/ButterflyFlink";
 export { butterflyWebfontLinks, butterflyTokenCss } from "./styles/tokens";
 export { butterflyCss } from "./styles/butterfly";
-export { butterflyScript } from "./scripts/butterfly";
+export { butterflyScript, createButterflyBeforeDOMLoaded } from "./scripts/butterfly";

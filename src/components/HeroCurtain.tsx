@@ -27,6 +27,11 @@ export function ButterflyHeroCurtain({
   const wallpapers = Array.isArray(hero.wallpaper) ? hero.wallpaper : [hero.wallpaper]
   const primaryWallpaper = wallpapers[0] ?? ""
 
+  const bgStyle =
+    wallpapers.length > 1
+      ? `background-image: var(--bf-hero-bg, url('${primaryWallpaper}'))`
+      : `background-image: url('${primaryWallpaper}')`
+
   return (
     <header
       id="page-header"
@@ -34,7 +39,7 @@ export function ButterflyHeroCurtain({
       data-scroll-target={scrollTargetId}
       data-sticky-mode={stickyMode}
       data-wallpapers={wallpapers.length > 1 ? JSON.stringify(wallpapers) : undefined}
-      style={`background-image: url('${primaryWallpaper}')`}
+      style={bgStyle}
       aria-label={hero.wallpaperAlt ?? hero.title}
     >
       <ButterflyNavbar
